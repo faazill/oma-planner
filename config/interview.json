@@ -1,0 +1,9 @@
+[
+ {"id":"company","question":"Which company is this for, and what's your monthly AI budget?","choices":["₹25,000","₹1,00,000","₹5,00,000"]},
+ {"id":"type","question":"What kind of AI tool are we planning for?","choices":["Customer support chatbot","Code assistant","Content generation","Tutoring / edtech"]},
+ {"id":"volume","question":"How many tasks will the tool handle each month?","choices":["1,000","10,000","50,000","1,00,000"]},
+ {"id":"tokens","question":"How many tokens go in and come out per task, on average?","choices":["500 in, 100 out","1,500 in, 400 out","4,000 in, 800 out"]},
+ {"id":"mistake","question":"What does one wrong answer cost your company?","choices":["₹0","₹10","₹100","₹500"]},
+ {"id":"value","question":"How much is one successful task worth?","choices":["₹5","₹25","₹100","₹250"]},
+ {"id":"limits","question":"What response time and minimum accuracy does this tool need?","choices":["2 seconds, no floor","5 seconds, 90%","10 seconds, 95%"]}
+]

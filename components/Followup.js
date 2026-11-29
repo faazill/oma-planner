@@ -1,0 +1,8 @@
+import {useEffect,useState} from 'react';
+export default function Chat({state}){
+ const [messages,set]=useState([]),[q,input]=useState(''),[busy,wait]=useState(true),[err,status]=useState('');
+ const url='/api/chat?mode='+(state.demo?'demo':'live');
+ useEffect(()=>{fetch(url).then(async r=>{const b=await r.json();if(!r.ok)throw Error(b.error);set(b.messages)}).catch(e=>status(e.message)).finally(()=>wait(false))},[url]);
+ async function send(e){e.preventDefault();if(!q.trim())return;wait(true);status('');try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const b=await r.json();if(!r.ok)throw Error(b.error);set(b.messages);input('')}catch(e){status(e.message)}finally{wait(false)}}
+ return <section className={'conversation '+(!messages.length?'empty':'')}><div className="transcript" aria-live="polite">{!messages.length?<div className="opening"><div className="orbit" aria-hidden="true">✳</div><h1>What would you like<br/>to understand?</h1></div>:messages.map((m,i)=><article key={i} className={m.role==='You'?'question':'reply'}><b>{m.role==='You'?'You':'OMA'}</b><p>{m.text}</p></article>)}</div><form className="composer" onSubmit={send}><label htmlFor="question">Message OMA</label><textarea id="question" required maxLength={2000} value={q} onChange={e=>input(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();if(q.trim()&&!busy)e.target.form.requestSubmit()}}}/><div><small>{state.analystModel}</small><button className="btn" disabled={busy||!q.trim()} aria-label="Send message">↑</button></div></form>{err&&<p role="alert">{err}</p>}</section>
+}
