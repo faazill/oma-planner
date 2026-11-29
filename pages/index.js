@@ -12,7 +12,7 @@ export default function Dashboard({state}){
  const changed=rows.filter((r,i)=>r.pick.id!==base.rows[i].pick.id);
  const allocated=totals?.cost||0, left=state.budget-allocated;
  const pct=c=>state.budget?100*c/state.budget:0;
- return <><div className="titlebar"><div><h1>Your monthly AI plan</h1><p>See what each tool costs and how much money is left.</p></div><Link href="/intake" className="btn">＋ Add AI tool</Link></div>
+ return <><div className="titlebar"><div><h1>Your monthly AI plan</h1><p>See what each tool costs and how much money is left.</p></div><Link href="/chat" className="btn">Ask about this plan</Link></div>
  <div className="notice"><span className="info">i</span><span><b>Placeholder estimates.</b> {state.demo?'All demo inputs and catalog figures are illustrative. ':'Catalog prices, accuracy and latency are illustrative. '}Update with real prices.</span></div>
  <div className="stats">{[['Monthly budget',money(state.budget),'Company spending limit'],['Planned spend',totals?money(allocated):'—',totals?pct(allocated).toFixed(1)+'% of budget':'Floors infeasible'],['Expected profit',totals?money(totals.profit):'—','After model and mistake costs'],['Money left',totals?money(left):'—','Available this month']].map(([label,n,sub],i)=><div className={'stat s'+i} key={label}><span>{label}</span><strong>{n}</strong><small>{sub}</small></div>)}</div>
  {errors.length>0&&<div className="warning" role="alert"><b>Allocation blocked</b>{errors.map(e=><p key={e}>{e}</p>)}{run.reserved>state.budget&&<p>Additional budget required for priced floors: {money(run.reserved-state.budget)}.</p>}<Link href="/setup">Open budget settings</Link></div>}

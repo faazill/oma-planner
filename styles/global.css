@@ -3,3 +3,4 @@
 @media(max-width:550px){main,.top{padding-left:16px;padding-right:16px}.titlebar,.sectionhead{align-items:flex-start}.titlebar .btn{white-space:nowrap;padding:9px;font-size:12px}.sectionhead{flex-wrap:wrap}.stat{padding:14px}.stats{gap:8px}.fields{grid-template-columns:1fr}.panel,.allocation{padding:16px}.legend div{font-size:11px}nav{justify-content:space-between;gap:4px}td,th{padding:9px}table{min-width:570px}.crumb{margin-top:20px}.note{margin-bottom:20px}}
 
 .adminTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.adminTabs button,button:not(.btn){border:1px solid #cbd5ce;background:white;color:#254c42;padding:9px 14px;border-radius:7px;cursor:pointer}.adminTabs button[aria-pressed=true]{background:#175b50;color:white}.form label+.btn{margin-top:12px}
+textarea{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:7px;resize:vertical;font:inherit;color:inherit}.form label:has(textarea){margin:16px 0}.top{gap:2%}

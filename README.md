@@ -83,3 +83,8 @@ Prices are INR per million tokens. For image and video workloads, enter token-eq
 
 ## Client and admin access
 Clients open Your plan, submit new tools, and expand spending alternatives when needed. Open Admin with the server's OMA_ADMIN_TOKEN to manage company settings, minimum accuracy, existing tools, catalog estimates and the Gemini connection. Admin changes apply to the selected workspace. Lock admin clears the key from the current page. Workspace reads and new tool submissions remain open to visitors with app access.
+
+## Current release — private accounts, research and chat
+Run the full database/schema.sql again in Supabase SQL Editor before deploying this release. The new oma_private table stores account-scoped plans and chat, plus owner-only research. Existing shared records remain in the old table and are not assigned to any account. Enable Email authentication and set Authentication → URL Configuration → Site URL to the deployed origin. Users sign up at /login, confirm email if required, and sign in again when their access session expires. The server verifies the session for workspace and chat access.
+
+Open /admin directly while signed in and enter OMA_ADMIN_TOKEN. Save drafts privately; publish instructions and a Gemini model for future chat replies, and per-task accuracy overrides for numerical allocations. Written equations guide Gemini; the deterministic optimizer executes the structured score rules. Published instructions are sent to Gemini and should contain no secrets. Chat sends the user's plan and recent messages to Gemini when they send a question. Chat retains the latest 60 messages per user and workspace. User budget settings are under Budget. This section supersedes the previous no-login and admin navigation instructions.
