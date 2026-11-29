@@ -1,26 +1,8 @@
-import Link from 'next/link';
-import {useState} from 'react';
-import catalog from '../config/models.json';
-import types from '../config/archetypes.json';
-import {plan} from '../lib/planner.mjs';
-import {money,compact,colors} from '../components/Shell';
-import Tradeoff from '../components/Tradeoff';
-export default function Dashboard({state}){
- const [value,setValue]=useState(0),[mistake,setMistake]=useState(0);
- const base=plan(state,state.models), run=plan(state,state.models,1+value/100,1+mistake/100);
- const {rows,totals,errors}=run;
- const changed=rows.filter((r,i)=>r.pick.id!==base.rows[i].pick.id);
- const allocated=totals?.cost||0, left=state.budget-allocated;
- const pct=c=>state.budget?100*c/state.budget:0;
- return <><div className="titlebar"><div><h1>Your monthly AI plan</h1><p>See what each tool costs and how much money is left.</p></div><Link href="/chat" className="btn">Ask about this plan</Link></div>
- <div className="notice"><span className="info">i</span><span><b>Placeholder estimates.</b> {state.demo?'All demo inputs and catalog figures are illustrative. ':'Catalog prices, accuracy and latency are illustrative. '}Update with real prices.</span></div>
- <div className="stats">{[['Monthly budget',money(state.budget),'Company spending limit'],['Planned spend',totals?money(allocated):'—',totals?pct(allocated).toFixed(1)+'% of budget':'Floors infeasible'],['Expected profit',totals?money(totals.profit):'—','After model and mistake costs'],['Money left',totals?money(left):'—','Available this month']].map(([label,n,sub],i)=><div className={'stat s'+i} key={label}><span>{label}</span><strong>{n}</strong><small>{sub}</small></div>)}</div>
- {errors.length>0&&<div className="warning" role="alert"><b>Allocation blocked</b>{errors.map(e=><p key={e}>{e}</p>)}{run.reserved>state.budget&&<p>Additional budget required for priced floors: {money(run.reserved-state.budget)}.</p>}<Link href="/setup">Open budget settings</Link></div>}
- {totals&&<section className="allocation"><div className="sectionhead"><div><h2>Where your budget goes</h2></div><span className="period">Monthly · INR</span></div>
- <div className="bar" role="img" aria-label={'Allocated '+money(allocated)+' of '+money(state.budget)}>{rows.map((r,i)=><div key={r.tool.id} style={{width:pct(r.pick.cost)+'%',background:colors[i%colors.length]}}/>)}</div>
- <div className="legend">{rows.map((r,i)=><div key={r.tool.id}><i style={{background:colors[i%colors.length]}}/>{r.tool.name}<b>{pct(r.pick.cost).toFixed(1)}%</b></div>)}<div><i className="unused"/>Unallocated<b>{pct(left).toFixed(1)}%</b></div></div></section>}
- <section className="panel"><div className="sectionhead"><div><h2>Which model to use</h2><p>Estimated monthly results for each tool.</p></div><span className="count">{rows.length} tools</span></div><div className="scroll"><table><thead><tr>{['AI tool','Recommended setup','Monthly cost','Accuracy','Expected profit'].map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map(({tool,pick,feasible},i)=><tr key={tool.id}><td><strong className="toolname"><i style={{background:colors[i%colors.length]}}/>{tool.name}</strong><small>{tool.essential?'Essential · '+tool.floor+'% floor':types.find(a=>a.id===tool.archetype)?.name||'Archetype pending'}</small></td><td><b>{totals?pick.name:'—'}</b><small>{totals&&pick.id!=='off'?pick.tier+' · reasoning '+(pick.reasoning?'on':'off'):!feasible.length?'No model meets these requirements':''}</small></td><td>{totals?money(pick.cost):'—'}</td><td>{totals&&pick.accuracy!==null?Math.round(pick.accuracy*100)+'%':'—'}</td><td>{totals?money(pick.profit):'—'}</td></tr>)}</tbody></table></div>{!rows.length&&<p>Add a tool to calculate its share of the budget.</p>}</section>
- <details className="panel"><summary>Explore other spending options</summary><Tradeoff rows={rows}/>
- <div className="pair"><section className="panel"><h2>Compare two simple plans</h2><p>Same latency limits and essential floors.</p>{run.baselines.map(b=><div className="baseline" key={b.kind}><b>Always use the {b.kind} model</b>{b.complete?<><span>{money(b.cost)} spend · {money(b.profit)} profit</span><small>{b.cost>state.budget?money(b.cost-state.budget)+' over budget':'Within budget'}</small></>:<small>Unavailable for one or more tools</small>}</div>)}</section>
- <section className="panel"><h2>What if your estimates change?</h2><p>Move either slider to see how your plan changes.</p>{[['Value per success',value,setValue],['Cost per mistake',mistake,setMistake]].map(([name,n,set])=><label className="slider" key={name}>{name}<b>{n>0?'+':''}{n}%</b><input type="range" min="-50" max="50" value={n} onChange={e=>set(+e.target.value)}/></label>)}<small aria-live="polite">{errors.length?'Allocation blocked':changed.length?'Changed from base case: '+changed.map(r=>r.tool.name).join(', '):'Same recommendations as the base case.'}</small></section></div></details></>
+import {useEffect,useState} from 'react';
+export default function Chat({state}){
+ const [messages,set]=useState([]),[q,input]=useState(''),[busy,wait]=useState(true),[err,status]=useState('');
+ const url='/api/chat?mode='+(state.demo?'demo':'live');
+ useEffect(()=>{fetch(url).then(async r=>{const b=await r.json();if(!r.ok)throw Error(b.error);set(b.messages)}).catch(e=>status(e.message)).finally(()=>wait(false))},[url]);
+ async function send(e){e.preventDefault();if(!q.trim())return;wait(true);status('');try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const b=await r.json();if(!r.ok)throw Error(b.error);set(b.messages);input('')}catch(e){status(e.message)}finally{wait(false)}}
+ return <section className={'conversation '+(!messages.length?'empty':'')}><div className="transcript" aria-live="polite">{!messages.length?<div className="opening"><div className="orbit" aria-hidden="true">✳</div><h1>What would you like<br/>to understand?</h1></div>:messages.map((m,i)=><article key={i} className={m.role==='You'?'question':'reply'}><b>{m.role==='You'?'You':'OMA'}</b><p>{m.text}</p></article>)}</div><form className="composer" onSubmit={send}><label htmlFor="question">Message OMA</label><textarea id="question" required maxLength={2000} value={q} onChange={e=>input(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();if(q.trim()&&!busy)e.target.form.requestSubmit()}}}/><div><small>{state.analystModel}</small><button className="btn" disabled={busy||!q.trim()} aria-label="Send message">↑</button></div></form>{err&&<p role="alert">{err}</p>}</section>
 }
