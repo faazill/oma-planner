@@ -1,0 +1,62 @@
+[
+  {
+    "id": "support",
+    "name": "Customer support chatbot",
+    "metrics": "Accuracy, latency, cost per request",
+    "setup": "Small or mid model, reasoning off, routing cascade"
+  },
+  {
+    "id": "code",
+    "name": "Code assistant",
+    "metrics": "Accuracy",
+    "setup": "Fast small autocomplete model, strong reasoning for hard tasks"
+  },
+  {
+    "id": "rag",
+    "name": "Document Q&A / RAG",
+    "metrics": "Accuracy, input cost",
+    "setup": "Mid model, long context, caching"
+  },
+  {
+    "id": "agents",
+    "name": "Agents",
+    "metrics": "Reliability, accuracy, cost per step",
+    "setup": "Strong planner with a cheap executor"
+  },
+  {
+    "id": "content",
+    "name": "Content generation",
+    "metrics": "Cost per output, speed",
+    "setup": "Small or mid model, reasoning off"
+  },
+  {
+    "id": "extract",
+    "name": "Data extraction",
+    "metrics": "Accuracy, format reliability",
+    "setup": "Smallest accurate model, batch mode"
+  },
+  {
+    "id": "voice",
+    "name": "Voice / real-time",
+    "metrics": "Latency",
+    "setup": "Smallest fast model, streaming"
+  },
+  {
+    "id": "tutor",
+    "name": "Tutoring / edtech",
+    "metrics": "Accuracy, personalization",
+    "setup": "Mid model with reasoning for hard questions"
+  },
+  {
+    "id": "image",
+    "name": "Image analysis",
+    "metrics": "Accuracy, cost per 1,000 images",
+    "setup": "Vision-capable model"
+  },
+  {
+    "id": "video",
+    "name": "Video analysis",
+    "metrics": "Frames per second, cost per video hour",
+    "setup": "Frame sampling with a vision-capable model"
+  }
+]

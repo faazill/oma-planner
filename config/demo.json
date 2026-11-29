@@ -1,0 +1,64 @@
+{
+  "company": "Meridian Coaching Centre",
+  "budget": 100000,
+  "demo": true,
+  "tools": [
+    {
+      "id": "support",
+      "name": "Support chatbot",
+      "archetype": "support",
+      "unit": "requests",
+      "volume": 120000,
+      "input": 750,
+      "output": 160,
+      "mistake": 5,
+      "latency": 1.5,
+      "essential": true,
+      "value": 0,
+      "floor": 85
+    },
+    {
+      "id": "doubt",
+      "name": "Doubt-solver",
+      "archetype": "tutor",
+      "unit": "requests",
+      "volume": 52000,
+      "input": 1550,
+      "output": 480,
+      "mistake": 9,
+      "latency": 6,
+      "essential": false,
+      "value": 12,
+      "floor": 0
+    },
+    {
+      "id": "content",
+      "name": "Content generator",
+      "archetype": "content",
+      "unit": "requests",
+      "volume": 26000,
+      "input": 800,
+      "output": 720,
+      "mistake": 2,
+      "latency": 3,
+      "essential": false,
+      "value": 8,
+      "floor": 0
+    },
+    {
+      "id": "code",
+      "name": "Code helper",
+      "archetype": "code",
+      "unit": "requests",
+      "volume": 18000,
+      "input": 1800,
+      "output": 450,
+      "mistake": 12,
+      "latency": 6,
+      "essential": false,
+      "value": 9,
+      "floor": 0
+    }
+  ],
+  "revision": 0
+}

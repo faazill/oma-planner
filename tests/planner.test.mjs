@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluate,plan,frontier} from '../lib/planner.mjs';
+const t={id:'t',name:'Test',archetype:'support',volume:100,input:1000,output:500,mistake:2,value:10,latency:2,essential:false,floor:85};
+const models=[80,90,95].map((q,i)=>({id:'m'+i,name:'Model '+i,quality:{support:q},inputPrice:100*(i+1),outputPrice:200*(i+1),latency:i+1,strength:i}));
+const run=(budget,tools=[t],v=1,m=1)=>plan({budget,tools},models,v,m);
+test('unit economics',()=>{const x=evaluate(t,models[0]);assert.equal(x.unitCost,.2);assert.equal(x.cost,20);assert.equal(x.value,800);assert.ok(Math.abs(x.losses-40)<1e-10);assert.equal(x.profit,740)});
+test('curve returns best affordable profit at every threshold',()=>{const r=run(100).rows[0];for(let b=0;b<100;b++)assert.equal(r.curve.filter(x=>x.cost<=b).at(-1).profit,Math.max(0,...r.feasible.filter(x=>x.cost<=b).map(x=>x.profit)))});
+test('floor and latency boundaries',()=>{const r=run(40,[{...t,essential:true}]);assert.equal(r.rows[0].pick.id,'m1');assert.equal(r.reserved,40);assert.equal(r.rows[0].feasible.length,2);assert.equal(run(39,[{...t,essential:true}]).totals,null);assert.equal(run(99,[{...t,essential:true,floor:99}]).totals,null)});
+test('optional loss avoided; essential may operate at a loss',()=>{assert.equal(run(200,[{...t,value:0}]).totals.cost,0);assert.ok(run(200,[{...t,essential:true,value:0}]).totals.profit<0)});
+test('greedy selects highest return and skips unaffordable upgrades',()=>{const r=run(40,[t,{...t,id:'b',value:30}]);assert.equal(r.rows[1].pick.id,'m0');assert.equal(r.rows[0].pick.id,'m0');assert.equal(r.totals.cost,40)});
+test('unclassified tool and baselines',()=>{assert.equal(run(100,[{...t,archetype:'unknown'}]).baselines[0].complete,false);assert.deepEqual(run(1).baselines.map(x=>x.cost),[20,40])});
+test('equal-cost and dominated choices',()=>assert.deepEqual(frontier([{id:'a',cost:1,profit:2},{id:'b',cost:1,profit:5},{id:'c',cost:2,profit:4}]).map(x=>x.id),['b']));
+test('zero cost models and sensitivities',()=>{assert.equal(run(0,[{...t,input:0,output:0}]).rows[0].pick.id,'m1');const low=run(100,[{...t,value:1,mistake:2}],.5,1.5);const high=run(100,[{...t,value:1,mistake:2}],1.5,.5);assert.equal(low.rows[0].pick.id,'off');assert.notEqual(high.rows[0].pick.id,'off')});

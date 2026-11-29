@@ -1,0 +1,10 @@
+import {useState} from 'react';
+import Budget from '../components/Budget';
+import Models from '../components/Models';
+import Intake from './intake';
+export default function Admin({state,save}){
+ const [token,t]=useState(''),[open,unlock]=useState(false),[section,select]=useState('Budget'),[id,choose]=useState(''),[msg,status]=useState(''),[rev,refresh]=useState(0);
+ async function authenticate(e){e.preventDefault();try{const r=await fetch('/api/workspace',{method:'POST',headers:{'Content-Type':'application/json','x-admin-token':token},body:JSON.stringify({action:'unlock'})});if(!r.ok)throw Error('Check your admin key.');unlock(true);status('')}catch(err){status(err.message)}}
+ async function persist(body){await save(body,token);refresh(n=>n+1);status('Changes saved. Your plan is up to date.')}
+ return <><h1>Admin</h1>{!open?<form className="panel form" onSubmit={authenticate}><label>Admin key<input required type="password" value={token} onChange={e=>t(e.target.value)}/></label><button className="btn">Open settings</button></form>:<><p>Manage the plan for {state.company}.</p><div className="adminTabs">{['Budget','Tools','Models and Gemini'].map(s=><button key={s} aria-pressed={s===section} onClick={()=>{select(s);status('')}}>{s}</button>)}<button onClick={()=>{unlock(false);t('');status('')}}>Lock admin</button></div>{section==='Budget'?<Budget key={rev} state={state} save={persist}/>:section==='Models and Gemini'?<Models key={rev} state={state} token={token} save={persist}/>:<><label>Choose a tool <select value={id} onChange={e=>{choose(e.target.value);status('')}}><option value="">Add a new tool</option>{state.tools.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label><Intake key={id+rev} state={state} editId={id} save={persist}/>{id&&<button onClick={async()=>{if(window.confirm('Remove this tool from the plan?'))try{await persist({action:'remove',id});choose('')}catch(e){status(e.message)}}}>Remove selected tool</button>}</>}</>}<p role="status">{msg}</p></>
+}

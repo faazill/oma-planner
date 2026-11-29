@@ -1,0 +1,138 @@
+{
+  "notice": "Placeholder, update with real prices. Quality and latency are illustrative.",
+  "currency": "INR",
+  "models": [
+    {
+      "id": "m0",
+      "name": "Swift Mini",
+      "tier": "small",
+      "strength": 1,
+      "inputPrice": 15,
+      "outputPrice": 60,
+      "latency": 0.3,
+      "reasoning": false,
+      "quality": {
+        "support": 76,
+        "code": 66,
+        "rag": 70,
+        "agents": 60,
+        "content": 82,
+        "extract": 80,
+        "voice": 82,
+        "tutor": 68,
+        "image": 65,
+        "video": 61
+      }
+    },
+    {
+      "id": "m1",
+      "name": "Swift Plus",
+      "tier": "small",
+      "strength": 2,
+      "inputPrice": 35,
+      "outputPrice": 120,
+      "latency": 0.6,
+      "reasoning": false,
+      "quality": {
+        "support": 85,
+        "code": 74,
+        "rag": 78,
+        "agents": 72,
+        "content": 87,
+        "extract": 89,
+        "voice": 89,
+        "tutor": 78,
+        "image": 75,
+        "video": 69
+      }
+    },
+    {
+      "id": "m2",
+      "name": "Atlas Core",
+      "tier": "mid",
+      "strength": 3,
+      "inputPrice": 90,
+      "outputPrice": 300,
+      "latency": 1.2,
+      "reasoning": false,
+      "quality": {
+        "support": 90,
+        "code": 84,
+        "rag": 88,
+        "agents": 82,
+        "content": 92,
+        "extract": 93,
+        "voice": 91,
+        "tutor": 86,
+        "image": 85,
+        "video": 82
+      }
+    },
+    {
+      "id": "m3",
+      "name": "Atlas Focus",
+      "tier": "mid",
+      "strength": 4,
+      "inputPrice": 140,
+      "outputPrice": 480,
+      "latency": 2.2,
+      "reasoning": true,
+      "quality": {
+        "support": 92,
+        "code": 90,
+        "rag": 90,
+        "agents": 89,
+        "content": 93,
+        "extract": 94,
+        "voice": 92,
+        "tutor": 91,
+        "image": 89,
+        "video": 87
+      }
+    },
+    {
+      "id": "m4",
+      "name": "Apex Pro",
+      "tier": "strong",
+      "strength": 5,
+      "inputPrice": 260,
+      "outputPrice": 850,
+      "latency": 2.8,
+      "reasoning": false,
+      "quality": {
+        "support": 95,
+        "code": 93,
+        "rag": 95,
+        "agents": 92,
+        "content": 96,
+        "extract": 96,
+        "voice": 94,
+        "tutor": 94,
+        "image": 94,
+        "video": 92
+      }
+    },
+    {
+      "id": "m5",
+      "name": "Apex Reason",
+      "tier": "strong+reasoning",
+      "strength": 6,
+      "inputPrice": 480,
+      "outputPrice": 1600,
+      "latency": 5,
+      "reasoning": true,
+      "quality": {
+        "support": 97,
+        "code": 98,
+        "rag": 97,
+        "agents": 96,
+        "content": 97,
+        "extract": 98,
+        "voice": 95,
+        "tutor": 98,
+        "image": 96,
+        "video": 95
+      }
+    }
+  ]
+}
